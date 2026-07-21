@@ -1,7 +1,9 @@
 import Link from "next/link";
-import type { ReactNode, SVGProps } from "react";
+import type { ReactNode } from "react";
+import ThemeToggle from "./ThemeToggle";
+import Search from "./Search";
 
-/** Sticky global header: brand, a search placeholder (⌘K), and social links. */
+/** Sticky global header: brand, working ⌘K search, theme toggle, and social links. */
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-neutral-950/80">
@@ -12,17 +14,12 @@ export default function Header() {
           <span>Prosli AI <span className="text-neutral-400 dark:text-white/40">docs</span></span>
         </Link>
 
-        {/* Search placeholder — wire to Pagefind (static) or Algolia DocSearch later. */}
-        <button
-          type="button"
-          className="ml-4 hidden h-9 w-full max-w-xs items-center gap-2 rounded-lg border border-neutral-200 px-3 text-sm text-neutral-400 transition-colors hover:border-neutral-300 md:flex dark:border-white/10 dark:hover:border-white/20"
-        >
-          <SearchIcon className="h-4 w-4" />
-          Search docs
-          <kbd className="ml-auto rounded border border-neutral-200 px-1.5 text-[11px] dark:border-white/15">⌘K</kbd>
-        </button>
+        {/* Working ⌘K search over a static index. */}
+        <Search />
 
         <nav className="ml-auto flex items-center gap-1">
+          <ThemeToggle />
+          <span className="mx-1 h-5 w-px bg-neutral-200 dark:bg-white/10" aria-hidden />
           <IconLink href="https://github.com/prosli-ai" label="GitHub"><GitHubIcon /></IconLink>
           <IconLink href="https://x.com/prosliai" label="X"><XIcon /></IconLink>
           <IconLink href="https://www.linkedin.com/company/prosliai" label="LinkedIn"><LinkedInIcon /></IconLink>
@@ -46,14 +43,6 @@ function IconLink({ href, label, children }: { href: string; label: string; chil
   );
 }
 
-function SearchIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="11" cy="11" r="7" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
-  );
-}
 function GitHubIcon() {
   return (
     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

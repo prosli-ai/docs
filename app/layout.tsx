@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import DocsShell from "@/components/DocsShell";
+import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
 
 const SITE = "https://docs.prosliai.xyz";
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans">
-        <DocsShell>{children}</DocsShell>
+        <ThemeProvider>
+          <DocsShell>{children}</DocsShell>
+        </ThemeProvider>
       </body>
     </html>
   );

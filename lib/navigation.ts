@@ -8,6 +8,7 @@ export const navigation: NavGroup[] = [
     title: "Getting Started",
     items: [
       { title: "Introduction", href: "/getting-started/introduction" },
+      { title: "Why Prosli", href: "/getting-started/why-prosli" },
       { title: "Quickstart", href: "/getting-started/quickstart" },
       { title: "How Prosli works", href: "/getting-started/how-prosli-works" },
     ],
@@ -18,6 +19,7 @@ export const navigation: NavGroup[] = [
       { title: "Company DNA", href: "/concepts/company-dna" },
       { title: "Competency interviews", href: "/concepts/competency-interviews" },
       { title: "Evidence & verification", href: "/concepts/evidence-and-verification" },
+      { title: "Under the hood", href: "/concepts/under-the-hood" },
       { title: "Prosli Intelligence", href: "/concepts/prosli-intelligence" },
       { title: "Recommendations", href: "/concepts/recommendations" },
     ],
@@ -44,6 +46,13 @@ export const navigation: NavGroup[] = [
       { title: "Authentication", href: "/api-reference/authentication" },
       { title: "Webhooks", href: "/api-reference/webhooks" },
       { title: "Organizations", href: "/api-reference/organizations" },
+    ],
+  },
+  {
+    title: "Community",
+    items: [
+      { title: "Roadmap", href: "/community/roadmap" },
+      { title: "Contributing", href: "/community/contributing" },
     ],
   },
   {

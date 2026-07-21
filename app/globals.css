@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark mode follows the OS preference (Tailwind v4's default `dark:` variant). */
+/* Class-based dark mode: `dark:` utilities apply inside a `.dark` element
+   (next-themes toggles class="dark" on <html> from the header toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light dark;
