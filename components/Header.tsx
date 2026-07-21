@@ -7,8 +7,9 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-neutral-950/80">
       <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center gap-4 px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-900 text-sm text-white dark:bg-white dark:text-neutral-900">P</span>
-          Prosli AI <span className="text-neutral-400 dark:text-white/40">docs</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Prosli AI" width={28} height={28} className="h-7 w-7 rounded-lg object-contain" />
+          <span>Prosli AI <span className="text-neutral-400 dark:text-white/40">docs</span></span>
         </Link>
 
         {/* Search placeholder — wire to Pagefind (static) or Algolia DocSearch later. */}
