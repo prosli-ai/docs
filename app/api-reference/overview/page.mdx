@@ -1,0 +1,30 @@
+export const metadata = { title: "API Overview" }
+
+# API Overview
+
+The Prosli API is on our roadmap. This reference documents the planned surface so you can design integrations early.
+
+<Callout type="warning">
+The API is not generally available yet. The endpoints and payloads described here express the intended design and may change before launch.
+</Callout>
+
+## What it will let you do
+
+- Read candidates, their evaluations, and their evidence.
+- React to hiring events in real time with [webhooks](/api-reference/webhooks).
+- Manage roles and read the [organization](/api-reference/organizations) an API key belongs to.
+
+## Base URL
+
+All requests will be made over HTTPS to a versioned base URL.
+
+```
+https://api.prosliai.xyz/v1
+```
+
+## Conventions
+
+- **Format** — JSON request and response bodies.
+- **Timestamps** — ISO 8601 (UTC).
+- **Pagination** — cursor-based on list endpoints.
+- **Errors** — standard HTTP status codes with a machine-readable body.
